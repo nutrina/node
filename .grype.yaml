@@ -128,3 +128,30 @@ ignore:
       name: tar
       type: npm
       location: "/usr/local/lib/node_modules/npm/**"
+
+  # Added 2026-12-05. Fixed only in glob 14.0.6. npm 11.21.3 and 12.2.3 still
+  # depend on glob ^13.0.6.
+  - vulnerability: GHSA-qxr8-q827-836c
+    reason: npm bundles glob 13 and the fix is only in glob 14. Used by the npm CLI, not by Node at runtime.
+    package:
+      name: glob
+      type: npm
+      location: "/usr/local/lib/node_modules/npm/**"
+
+  # Added 2026-12-05. Fixed only in minimatch 11.0.8. npm 11.21.3 and 12.2.3 still
+  # depend on minimatch ^10.2.5.
+  - vulnerability: GHSA-c859-jr93-m5j4
+    reason: npm bundles minimatch 10 and the fix is only in minimatch 11. Used by the npm CLI, not by Node at runtime.
+    package:
+      name: minimatch
+      type: npm
+      location: "/usr/local/lib/node_modules/npm/**"
+
+  # Added 2026-12-05. Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still
+  # depend on tar ^7.5.22.
+  - vulnerability: GHSA-p96f-8xj2-g85p
+    reason: npm bundles tar 7 and the fix is only in tar 8. Used by the npm CLI, not by Node at runtime.
+    package:
+      name: tar
+      type: npm
+      location: "/usr/local/lib/node_modules/npm/**"

@@ -124,6 +124,9 @@ Some fixes cannot be applied yet. For example, the fixed version may be on a new
 | GHSA-98v3-7xjr-fg83 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 | GHSA-ffhw-4r4q-5cwv | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 | GHSA-7c32-79xj-j3jp | `tar` 7 bundled with npm | Fixed only in tar 8.0.2. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-qxr8-q827-836c | `glob` 13 bundled with npm | Fixed only in glob 14.0.6. npm 11.21.3 and 12.2.3 still depend on glob ^13.0.6. |
+| GHSA-c859-jr93-m5j4 | `minimatch` 10 bundled with npm | Fixed only in minimatch 11.0.8. npm 11.21.3 and 12.2.3 still depend on minimatch ^10.2.5. |
+| GHSA-p96f-8xj2-g85p | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 
 After the scan, CI runs `scripts/check-ignored-fixes.js`. It fails the job before the push when an ignored advisory has a fix this repo can apply:
 
