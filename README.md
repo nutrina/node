@@ -44,6 +44,8 @@ On 29 October 2026, Grype 0.121.0 reported these fixable findings in the officia
 
 Upgrading to npm 11.21.1 cleared every fixable package on the Bookworm image except `undici@6.29.0` and `ip-address@10.7.2`. `patches.json` pins those to `6.29.1` and `10.7.4`. Alpine gets the same pins.
 
+On 5 December 2026, `patches.json` added `glob@13.0.7` (GHSA-3g3m-2fjr-6pw4, now fixed on glob 13) and `tar@7.5.24` (GHSA-ph3c-p786-j4rp), replacing npm's bundled `glob@13.0.6` and `tar@7.5.22`.
+
 Grype still lists High findings in packages such as glibc, perl, ncurses, and busybox. Those are marked wont-fix or have no fixed package, so a rebuild cannot clear them. The CI gate fails on fixable findings at medium or above. The full report is uploaded as a workflow artifact.
 
 ## Other images
@@ -103,8 +105,25 @@ Some fixes cannot be applied yet. For example, the fixed version may be on a new
 
 | Advisory | Package | Why it is ignored |
 | --- | --- | --- |
-| GHSA-3g3m-2fjr-6pw4 | `glob` 13 bundled with npm | Fixed only in glob 14.0.2. npm 11.21.2 and 12.2.2 still bundle glob 13. |
 | GHSA-g3hv-75wg-m249 | `minimatch` 10 bundled with npm | Fixed only in minimatch 11.0.1. npm 11.21.2 and 12.2.2 still bundle minimatch 10. |
+| GHSA-mpg7-vg3p-wc3m | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-jmj2-9c5q-vw73 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-3wwj-8j6r-q339 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-4pf9-5fpx-xmr6 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-gvrf-jx37-rjv5 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-hqgx-p3r3-2cfg | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-6wwr-g865-f46r | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-mhqm-9wj8-w7r4 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-72fp-85cc-g945 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-rgjp-p5j7-w36x | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-xm6h-2993-3ch9 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-wpwg-r92p-fjjh | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-qv2w-fc3h-pm27 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-25mm-r35j-6hgm | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-9hmx-4f52-v64x | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-98v3-7xjr-fg83 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-ffhw-4r4q-5cwv | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
+| GHSA-7c32-79xj-j3jp | `tar` 7 bundled with npm | Fixed only in tar 8.0.2. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 
 After the scan, CI runs `scripts/check-ignored-fixes.js`. It fails the job before the push when an ignored advisory has a fix this repo can apply:
 
