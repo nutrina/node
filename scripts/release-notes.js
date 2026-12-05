@@ -80,7 +80,7 @@ function notes(date, published, failed) {
     out.push('### What each build changed')
     out.push('')
     for (const e of published) {
-      out.push(`- \`${e.image}:${e.tag}\`: ${describeChanges(e.changes)}. Built from [\`${short(e.revision)}\`](${commitUrl(e.revision)}), published by [run ${e.run.split('/').pop()}](${e.run}).`)
+      out.push(`- \`${e.image}:${e.tag}\`: ${describeChanges(e.changes, e.distro)}. Built from [\`${short(e.revision)}\`](${commitUrl(e.revision)}), published by [run ${e.run.split('/').pop()}](${e.run}).`)
     }
     out.push('')
   }
@@ -99,14 +99,16 @@ function notes(date, published, failed) {
   return out.join('\n')
 }
 
-// Node images record npm and the replaced npm packages. Alpine images record the
-// apk packages that were upgraded, one "name (old -> new)" per line.
-function describeChanges(changes) {
+// Node images record npm and the replaced npm packages. Alpine and Debian images record
+// the packages that were upgraded, one "name (old -> new)" per line. Results recorded
+// before `distro` existed came only from Alpine images.
+function describeChanges(changes, distro) {
   if (!changes) return 'no change record in the image'
   if (Array.isArray(changes)) {
+    const name = distro === 'debian' ? 'Debian' : 'Alpine'
     return changes.length === 0
-      ? 'Alpine had no package upgrades'
-      : `Alpine upgraded ${changes.join(', ')}`
+      ? `${name} had no package upgrades`
+      : `${name} upgraded ${changes.join(', ')}`
   }
   const packages = Object.entries(changes.packages || {}).map(([name, version]) => `${name} ${version}`)
   const parts = [`npm ${changes.npm}`]

@@ -8,7 +8,7 @@ FROM nutrina/node:24.22.3-bookworm-slim
 
 The images keep the official entrypoint, command, and root user, so they can replace `node:24.22.3-alpine` and `node:24.22.3-bookworm-slim`.
 
-The same pipeline also publishes patched Alpine images of two other official images, `nutrina/nginx` and `nutrina/golang` (see [Other images](#other-images)).
+The same pipeline also publishes patched Alpine images of two other official images, `nutrina/nginx` and `nutrina/golang`, and a patched Debian image of `chromedp/headless-shell`, `nutrina/headless-shell` (see [Other images](#other-images)).
 
 ## Flavors
 
@@ -20,6 +20,7 @@ The same pipeline also publishes patched Alpine images of two other official ima
 | `nutrina/node:24.22.3-bookworm-slim` | `node:24.22.3-bookworm-slim` |
 | `nutrina/nginx:1.31.8-alpine-slim` | `nginx:1.31.8-alpine-slim` |
 | `nutrina/golang:1.27.4-alpine` | `golang:1.27.4-alpine` |
+| `nutrina/headless-shell:159.0.8154.59` | `chromedp/headless-shell:159.0.8154.59` |
 
 Each publish also pushes a date tag, such as `nutrina/node:24.22.2-bookworm-slim-20261029`. The version tag moves when that Node release is rebuilt with newer packages. The date tag stays on that build.
 
@@ -58,9 +59,17 @@ Alpine often publishes a fix days before the official image is rebuilt with it. 
 {"tag": "1.31.8-alpine-slim", "image": "nutrina/nginx", "base": "nginx:1.31.8-alpine-slim", "dockerfile": "apk.Dockerfile", "smoke": "nginx", "aliases": []}
 ```
 
+### headless-shell
+
+`chromedp/headless-shell` is Debian, so its flavor names `apt.Dockerfile`, which does the same with `apt-get upgrade` and records the upgrades in `/etc/apt-image-patch.txt`. chromedp rebuilds the image when Chromium moves, not when Debian fixes a library. On 5 December 2026 its newest digest, 159.0.8154.59 (also `stable` and `latest`), still shipped OpenSSL 3.5.9 with fixable High CVEs that Debian had fixed in 3.5.10. The tag is the Chromium version. The `chrome` smoke test checks that version and prints a page to PDF.
+
+```json
+{"tag": "159.0.8154.59", "image": "nutrina/headless-shell", "base": "chromedp/headless-shell:159.0.8154.59", "dockerfile": "apt.Dockerfile", "smoke": "chrome", "aliases": []}
+```
+
 The rules in `.grype.yaml` are npm's, so on these images they match nothing and `check-ignored-fixes.js` warns, as it does for any flavor a rule does not apply to.
 
-The first push of `nutrina/nginx` and `nutrina/golang` creates those Docker Hub repositories. `DOCKERHUB_TOKEN` needs write access to them, which a token scoped to `nutrina/node` alone does not have.
+The first push of `nutrina/nginx`, `nutrina/golang` and `nutrina/headless-shell` creates those Docker Hub repositories. `DOCKERHUB_TOKEN` needs write access to them, which a token scoped to `nutrina/node` alone does not have.
 
 ## CI
 

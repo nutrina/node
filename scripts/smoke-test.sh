@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs what a flavor's image is for: Node runs npm install, nginx serves a page,
-# Go builds a binary. A version check alone would pass on an image whose upgrade
+# Go builds a binary, Chromium prints a page to PDF. A version check alone would pass on an image whose upgrade
 # broke the program. The flavor's `smoke` field in flavors.json picks the test.
 #
 #   scripts/smoke-test.sh <flavor-tag> <image>
@@ -38,6 +38,17 @@ case "$smoke" in
     expected="go${tag%%-*}"
     docker run --rm "$image" go version | tee /dev/stderr | grep -q "^go version ${expected} "
     docker run --rm "$image" sh -c 'mkdir /tmp/smoke && cd /tmp/smoke && go mod init smoke >/dev/null 2>&1 && printf "package main\n\nfunc main() { println(\"ok\") }\n" > main.go && CGO_ENABLED=0 go build -o smoke . && ./smoke'
+    ;;
+  chrome)
+    # The tag is the Chromium version. The PDF is the renderer's real job, and it needs the
+    # shared libraries and fonts an upgrade could break. The image runs as upstream starts it,
+    # and the PDF comes over the DevTools protocol, as chromedp asks for it.
+    expected="Chromium ${tag}"
+    docker run --rm --entrypoint /headless-shell/headless-shell "$image" --version | tee /dev/stderr | grep -qx "${expected}"
+    container=$(docker run -d --rm "$image")
+    trap 'docker stop "$container" >/dev/null' EXIT
+    docker run --rm --network "container:${container}" -v "$root/scripts/cdp-print.mjs:/cdp-print.mjs:ro" \
+      node:24-alpine node /cdp-print.mjs
     ;;
   *) echo "unknown smoke test: ${smoke}" >&2; exit 1 ;;
 esac
