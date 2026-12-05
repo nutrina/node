@@ -155,3 +155,21 @@ ignore:
       name: tar
       type: npm
       location: "/usr/local/lib/node_modules/npm/**"
+
+  # Added 2026-12-05. Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still
+  # depend on tar ^7.5.22.
+  - vulnerability: GHSA-9239-v992-p74f
+    reason: npm bundles tar 7 and the fix is only in tar 8. Used by the npm CLI, not by Node at runtime.
+    package:
+      name: tar
+      type: npm
+      location: "/usr/local/lib/node_modules/npm/**"
+
+  # Added 2026-12-05. Fixed only in glob 14.0.6. npm 11.21.3 and 12.2.3 still
+  # depend on glob ^13.0.6.
+  - vulnerability: GHSA-c6wh-w8c3-cv3g
+    reason: npm bundles glob 13 and the fix is only in glob 14. Used by the npm CLI, not by Node at runtime.
+    package:
+      name: glob
+      type: npm
+      location: "/usr/local/lib/node_modules/npm/**"
