@@ -30,6 +30,14 @@
       "dockerfile": "apk.Dockerfile",
       "smoke": "go",
       "aliases": []
+    },
+    {
+      "tag": "159.0.8154.59",
+      "image": "nutrina/headless-shell",
+      "base": "chromedp/headless-shell:159.0.8154.59",
+      "dockerfile": "apt.Dockerfile",
+      "smoke": "chrome",
+      "aliases": []
     }
   ]
 }

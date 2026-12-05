@@ -308,6 +308,7 @@ jobs:
           TAG: ${{ matrix.flavor.tag }}
           BASE: ${{ matrix.flavor.base || format('node:{0}', matrix.flavor.nodeTag) }}
           KIND: ${{ matrix.flavor.smoke || 'node' }}
+          DOCKERFILE: ${{ matrix.flavor.dockerfile || 'Dockerfile' }}
           PUSH_OUTCOME: ${{ steps.push.outcome }}
           DIGEST: ${{ steps.push.outputs.digest }}
         run: |
@@ -323,6 +324,8 @@ jobs:
             # What the build changed, as the image recorded it.
             if [ "$KIND" = node ]; then
               record=/etc/node-image-patch.json
+            elif [ "$DOCKERFILE" = apt.Dockerfile ]; then
+              record=/etc/apt-image-patch.txt
             else
               record=/etc/apk-image-patch.txt
             fi
@@ -340,12 +343,18 @@ jobs:
             tags=$(jq -R 'select(length > 0)' image-tags.txt | jq -s .)
           fi
 
+          distro=""
+          case "$DOCKERFILE" in
+            apk.Dockerfile) distro=alpine ;;
+            apt.Dockerfile) distro=debian ;;
+          esac
+
           jq -n \
-            --arg image "$IMAGE" --arg tag "$TAG" --arg status "$status" \
+            --arg image "$IMAGE" --arg tag "$TAG" --arg status "$status" --arg distro "$distro" \
             --argjson tags "$tags" --arg digest "$DIGEST" --arg base "$BASE" \
             --arg revision "$revision" --argjson changes "$changes" \
             '{image: $image, tag: $tag, status: $status, tags: $tags, digest: $digest,
-              base: $base, revision: $revision, changes: $changes}' \
+              base: $base, distro: $distro, revision: $revision, changes: $changes}' \
             | tee "result-${{ steps.inputs.outputs.slug }}.json"
 
       - name: Upload the result
