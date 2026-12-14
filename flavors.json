@@ -1,40 +1,40 @@
 {
   "image": "nutrina/node",
   "platforms": ["linux/amd64", "linux/arm64"],
-  "grype": "v0.121.0",
-  "govulncheck": "v1.9.0",
+  "grype": "v0.122.1",
+  "govulncheck": "v1.11.0",
   "failOn": "medium",
   "flavors": [
     {
-      "tag": "24.22.3-alpine",
-      "nodeTag": "24.22.3-alpine",
+      "tag": "24.24.0-alpine",
+      "nodeTag": "24.24.0-alpine",
       "aliases": []
     },
     {
-      "tag": "24.22.3-bookworm-slim",
-      "nodeTag": "24.22.3-bookworm-slim",
+      "tag": "24.24.0-bookworm-slim",
+      "nodeTag": "24.24.0-bookworm-slim",
       "aliases": []
     },
     {
-      "tag": "1.31.8-alpine-slim",
+      "tag": "1.31.11-alpine-slim",
       "image": "nutrina/nginx",
-      "base": "nginx:1.31.8-alpine-slim",
+      "base": "nginx:1.31.11-alpine-slim",
       "dockerfile": "apk.Dockerfile",
       "smoke": "nginx",
       "aliases": []
     },
     {
-      "tag": "1.27.4-alpine",
+      "tag": "1.27.5-alpine",
       "image": "nutrina/golang",
-      "base": "golang:1.27.4-alpine",
+      "base": "golang:1.27.5-alpine",
       "dockerfile": "apk.Dockerfile",
       "smoke": "go",
       "aliases": []
     },
     {
-      "tag": "159.0.8154.59",
+      "tag": "160.0.8195.19",
       "image": "nutrina/headless-shell",
-      "base": "chromedp/headless-shell:159.0.8154.59",
+      "base": "chromedp/headless-shell:160.0.8195.19",
       "dockerfile": "apt.Dockerfile",
       "smoke": "chrome",
       "aliases": []

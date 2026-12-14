@@ -2,14 +2,14 @@
 
 # Patched Alpine image of an official tag that is not Node: the official image with Alpine's
 # security updates applied. One Dockerfile covers every flavor in flavors.json that names it:
-#   docker build -f apk.Dockerfile --build-arg BASE_IMAGE=nginx:1.31.8-alpine-slim -t nutrina/nginx:1.31.8-alpine-slim .
+#   docker build -f apk.Dockerfile --build-arg BASE_IMAGE=nginx:1.31.11-alpine-slim -t nutrina/nginx:1.31.11-alpine-slim .
 #
 # Only `apk upgrade`: these images have no npm to patch, and no Node to run scripts/patch-image.js.
 # Alpine often publishes a fix days before the official image is rebuilt with it (zlib 1.4-r0 for
 # CVE-2026-4738 on 2026-11-07), and that gap is what this closes. Entrypoint, command, user and
 # working directory stay as the official image has them.
 
-ARG BASE_IMAGE=nginx:1.31.8-alpine-slim
+ARG BASE_IMAGE=nginx:1.31.11-alpine-slim
 FROM ${BASE_IMAGE}
 
 ARG BASE_IMAGE

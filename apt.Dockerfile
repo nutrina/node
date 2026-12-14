@@ -2,7 +2,7 @@
 
 # Patched Debian image of an upstream tag that is not Node: the upstream image with Debian's
 # security updates applied. One Dockerfile covers every flavor in flavors.json that names it:
-#   docker build -f apt.Dockerfile --build-arg BASE_IMAGE=chromedp/headless-shell:159.0.8154.59 -t nutrina/headless-shell:159.0.8154.59 .
+#   docker build -f apt.Dockerfile --build-arg BASE_IMAGE=chromedp/headless-shell:160.0.8195.19 -t nutrina/headless-shell:160.0.8195.19 .
 #
 # Only `apt-get upgrade`: these images have no npm to patch, and no Node to run
 # scripts/patch-image.js. chromedp/headless-shell is rebuilt when Chromium moves, not when Debian
@@ -10,7 +10,7 @@
 # still shipped OpenSSL 3.5.9 with fixable High CVEs that Debian had fixed in 3.5.10. That gap is
 # what this closes. Entrypoint, command, user and working directory stay as upstream has them.
 
-ARG BASE_IMAGE=chromedp/headless-shell:159.0.8154.59
+ARG BASE_IMAGE=chromedp/headless-shell:160.0.8195.19
 FROM ${BASE_IMAGE}
 
 ARG BASE_IMAGE
