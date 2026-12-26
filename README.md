@@ -20,7 +20,7 @@ The same pipeline also publishes patched Alpine images of two other official ima
 | `nutrina/node:24.24.0-bookworm-slim` | `node:24.24.0-bookworm-slim` |
 | `nutrina/nginx:1.31.11-alpine-slim` | `nginx:1.31.11-alpine-slim` |
 | `nutrina/golang:1.27.5-alpine` | `golang:1.27.5-alpine` |
-| `nutrina/headless-shell:160.0.8195.19` | `chromedp/headless-shell:160.0.8195.19` |
+| `nutrina/headless-shell:160.0.8195.45` | `chromedp/headless-shell:160.0.8195.45` |
 
 Each publish also pushes a date tag, such as `nutrina/node:24.22.2-bookworm-slim-20261029`. The version tag moves when that Node release is rebuilt with newer packages. The date tag stays on that build.
 
@@ -47,6 +47,8 @@ Upgrading to npm 11.21.1 cleared every fixable package on the Bookworm image exc
 
 On 5 December 2026, `patches.json` added `glob@13.0.7` (GHSA-3g3m-2fjr-6pw4, now fixed on glob 13) and `tar@7.5.24` (GHSA-ph3c-p786-j4rp), replacing npm's bundled `glob@13.0.6` and `tar@7.5.22`.
 
+On 27 December 2026, `patches.json` added `postcss-selector-parser@7.1.8` (GHSA-67xj-gfww-g738), replacing npm's bundled `postcss-selector-parser@7.1.6`.
+
 Grype still lists High findings in packages such as glibc, perl, ncurses, and busybox. Those are marked wont-fix or have no fixed package, so a rebuild cannot clear them. The CI gate fails on fixable findings at medium or above. The full report is uploaded as a workflow artifact.
 
 ## Other images
@@ -64,7 +66,7 @@ Alpine often publishes a fix days before the official image is rebuilt with it. 
 `chromedp/headless-shell` is Debian, so its flavor names `apt.Dockerfile`, which does the same with `apt-get upgrade` and records the upgrades in `/etc/apt-image-patch.txt`. chromedp rebuilds the image when Chromium moves, not when Debian fixes a library. On 5 December 2026 its newest digest, 159.0.8154.59 (also `stable` and `latest`), still shipped OpenSSL 3.5.9 with fixable High CVEs that Debian had fixed in 3.5.10. The tag is the Chromium version. The `chrome` smoke test checks that version and prints a page to PDF.
 
 ```json
-{"tag": "160.0.8195.19", "image": "nutrina/headless-shell", "base": "chromedp/headless-shell:160.0.8195.19", "dockerfile": "apt.Dockerfile", "smoke": "chrome", "aliases": []}
+{"tag": "160.0.8195.45", "image": "nutrina/headless-shell", "base": "chromedp/headless-shell:160.0.8195.45", "dockerfile": "apt.Dockerfile", "smoke": "chrome", "aliases": []}
 ```
 
 The rules in `.grype.yaml` are npm's, so on these images they match nothing and `check-ignored-fixes.js` warns, as it does for any flavor a rule does not apply to.
@@ -137,7 +139,6 @@ Some fixes cannot be applied yet. For example, the fixed version may be on a new
 | GHSA-c859-jr93-m5j4 | `minimatch` 10 bundled with npm | Fixed only in minimatch 11.0.8. npm 11.21.3 and 12.2.3 still depend on minimatch ^10.2.5. |
 | GHSA-p96f-8xj2-g85p | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 | GHSA-9239-v992-p74f | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
-| GHSA-c6wh-w8c3-cv3g | `glob` 13 bundled with npm | Fixed only in glob 14.0.6. npm 11.21.3 and 12.2.3 still depend on glob ^13.0.6. |
 | GHSA-343g-5v7x-x325 | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 | GHSA-5qxq-cgm8-6j7r | `tar` 7 bundled with npm | Fixed only in tar 8.0.0. npm 11.21.3 and 12.2.3 still depend on tar ^7.5.22. |
 
