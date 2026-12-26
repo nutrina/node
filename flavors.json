@@ -1,7 +1,7 @@
 {
   "image": "nutrina/node",
   "platforms": ["linux/amd64", "linux/arm64"],
-  "grype": "v0.122.1",
+  "grype": "v0.124.0",
   "govulncheck": "v1.11.0",
   "failOn": "medium",
   "flavors": [
@@ -32,9 +32,9 @@
       "aliases": []
     },
     {
-      "tag": "160.0.8195.19",
+      "tag": "160.0.8195.45",
       "image": "nutrina/headless-shell",
-      "base": "chromedp/headless-shell:160.0.8195.19",
+      "base": "chromedp/headless-shell:160.0.8195.45",
       "dockerfile": "apt.Dockerfile",
       "smoke": "chrome",
       "aliases": []
